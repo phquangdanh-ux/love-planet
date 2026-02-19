@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Love Planet</title>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: radial-gradient(circle, #000 0%, #0a0a0a 100%);
+      font-family: Arial, sans-serif;
+      color: white;
+      text-align: center;
+    }
+
+    #loading {
+      position: absolute;
+      top: 60%;
+      width: 100%;
+      font-size: 20px;
+      color: #ff9d6c;
+    }
+
+    h1 {
+      position: absolute;
+      top: 50%;
+      width: 100%;
+      font-size: 40px;
+      color: #ffb07c;
+      text-shadow: 0 0 20px rgba(255, 120, 80, 0.6);
+    }
+  </style>
+</head>
+<body>
+
+<h1>Love Planet</h1>
+<div id="loading">Đang tải thiên hà...</div>
+
+<script type="module">
+import * as THREE from "https://unpkg.com/three@0.158.0/build/three.module.js";
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(75, window.innerWidth/window.innerHeight, 0.1, 1000);
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+
+renderer.setSize(window.innerWidth, window.innerHeight);
+document.body.appendChild(renderer.domElement);
+
+camera.position.z = 3;
+
+// Planet
+const geometry = new THREE.SphereGeometry(1, 64, 64);
+const material = new THREE.MeshStandardMaterial({
+  color: 0x6aa9ff,
+  emissive: 0x112244,
+  roughness: 0.5,
+  metalness: 0.2
+});
+const planet = new THREE.Mesh(geometry, material);
+scene.add(planet);
+
+// Ring
+const ringGeometry = new THREE.TorusGeometry(1.5, 0.05, 16, 100);
+const ringMaterial = new THREE.MeshBasicMaterial({ color: 0xffcc33 });
+const ring = new THREE.Mesh(ringGeometry, ringMaterial);
+ring.rotation.x = Math.PI / 2.5;
+scene.add(ring);
+
+// Light
+const light = new THREE.PointLight(0xffffff, 1);
+light.position.set(5, 5, 5);
+scene.add(light);
+
+// Animation
+function animate() {
+  requestAnimationFrame(animate);
+  planet.rotation.y += 0.01;
+  ring.rotation.z += 0.005;
+  renderer.render(scene, camera);
+}
+animate();
+
+// Responsive
+window.addEventListener("resize", () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+document.getElementById("loading").style.display = "none";
+
+</script>
+</body>
+</html>
